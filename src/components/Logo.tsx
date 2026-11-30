@@ -1,7 +1,6 @@
 import logoUeaDark from "../assets/logo-uea-dark.png";
 import logoUeaLight from "../assets/logo-eua-light.png";
 
-
 export function Logo({
   compact = false,
   dark = false,
@@ -10,6 +9,7 @@ export function Logo({
   dark?: boolean;
 }) {
   const logo = dark ? logoUeaDark : logoUeaLight;
+  const textColor = dark ? "text-[#1c2240]" : "text-white";
 
   return (
     <div className="flex items-center gap-3">
@@ -22,7 +22,7 @@ export function Logo({
       </div>
 
       {!compact && (
-        <div className="flex flex-col">
+        <div className={`flex flex-col ${textColor}`}>
           <strong className="font-heading text-xl font-bold leading-tight tracking-tight">
             SGIC
           </strong>
