@@ -67,9 +67,6 @@ export function Header({ setMobileOpen }: HeaderProps) {
             <h1 className="truncate text-sm font-semibold text-slate-800 sm:text-base">
               Sistema de Gerenciamento de Iniciação Científica
             </h1>
-            <p className="hidden text-xs text-slate-500 sm:block">
-              Universidade do Estado do Amazonas — UEA
-            </p>
           </div>
         </div>
 

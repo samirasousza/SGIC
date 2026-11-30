@@ -1,8 +1,24 @@
-export function Logo({ compact = false }: { compact?: boolean }) {
+import logoUeaDark from "../assets/logo-uea-dark.png";
+import logoUeaLight from "../assets/logo-eua-light.png";
+
+
+export function Logo({
+  compact = false,
+  dark = false,
+}: {
+  compact?: boolean;
+  dark?: boolean;
+}) {
+  const logo = dark ? logoUeaDark : logoUeaLight;
+
   return (
     <div className="flex items-center gap-3">
-      <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-white/35 bg-white text-sm font-extrabold tracking-tight text-navy shadow-sm">
-        <span className="text-[#071b2c]">UEA</span>
+      <div className="flex h-12 w-12 items-center justify-center overflow-hidden rounded-xl shadow-sm">
+        <img
+          src={logo}
+          alt="Logo da Universidade do Estado do Amazonas"
+          className="h-full w-full object-contain p-1"
+        />
       </div>
 
       {!compact && (
@@ -10,9 +26,6 @@ export function Logo({ compact = false }: { compact?: boolean }) {
           <strong className="font-heading text-xl font-bold leading-tight tracking-tight">
             SGIC
           </strong>
-          <small className="mt-0.5 text-xs font-medium tracking-wide opacity-75">
-            Iniciação Científica
-          </small>
         </div>
       )}
     </div>

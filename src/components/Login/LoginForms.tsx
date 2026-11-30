@@ -32,11 +32,11 @@ export function LoginForms({ onSubmit }: LoginFormsProps) {
     <div className="w-full max-w-[430px] font-sans">
       {/* Mobile Logo */}
       <div className="mb-12 block md:hidden">
-        <Logo />
+        <Logo dark={true} />
       </div>
 
       {/* Título e Descrição */}
-      <h2 className="my-2.5 font-heading text-[32px] font-bold leading-tight tracking-[-0.03em] text-ink">
+      <h2 className="my-2.5 font-heading text-[32px] text-[#143c54] font-bold leading-tight tracking-[-0.03em] text-ink">
         Entrar no SGIC
       </h2>
       <p className="mb-9 text-sm leading-[1.55] text-muted">
