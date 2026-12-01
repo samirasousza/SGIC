@@ -70,38 +70,49 @@ export function Header({ setMobileOpen }: HeaderProps) {
           </div>
         </div>
 
-        <div className="flex shrink-0 items-center gap-2 sm:gap-4">
-          <label className="hidden flex-col gap-1 sm:flex">
-            <span className="text-[11px] font-medium uppercase tracking-wide text-slate-400">
+        <div className="flex shrink-0 items-center gap-3 sm:gap-4">
+          {/* Visão do ciclo */}
+          <div className="flex items-center gap-2">
+            <label
+              htmlFor="cycle-select"
+              className="whitespace-nowrap text-xs font-medium text-slate-500"
+            >
               Visão do ciclo
-            </span>
+            </label>
+
             <select
+              id="cycle-select"
               value={cycle}
               onChange={(event) => setCycle(event.target.value)}
-              className="max-w-36 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 outline-none transition focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100"
+              className="h-9 w-32 rounded-lg border border-slate-200 bg-white px-3 text-xs text-slate-700 outline-none transition hover:border-slate-300 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100"
             >
               {cycles.map((item) => (
                 <option key={item} value={item}>
                   {item}
                 </option>
               ))}
+
               {allowsAllCycles(selectedRole) && (
                 <option value="all">Todos os ciclos</option>
               )}
             </select>
-          </label>
+          </div>
+
+          {/* Separador */}
+          <div className="hidden h-8 w-px bg-slate-200 sm:block" />
 
           {availableViews.length > 1 && (
-            <label className="hidden flex-col gap-1 md:flex">
-              <span className="text-[11px] font-medium uppercase tracking-wide text-slate-400">
+            <div className="flex h-9 items-center gap-3 rounded-lg border border-slate-200 bg-slate-50 pl-3 pr-2">
+              <span className="whitespace-nowrap text-[9px] font-semibold uppercase tracking-wider text-slate-400">
                 Visualização
               </span>
+
               <select
                 value={selectedRole ?? ""}
                 onChange={(event) =>
                   handleRoleChange(event.target.value as UserRole)
                 }
-                className="max-w-44 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 outline-none transition focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100"
+                className="h-full max-w-40 cursor-pointer border-0 bg-transparent text-xs font-medium text-slate-700 outline-none focus:ring-0"
               >
                 {availableViews.map((view) => (
                   <option key={view} value={view}>
@@ -109,7 +120,7 @@ export function Header({ setMobileOpen }: HeaderProps) {
                   </option>
                 ))}
               </select>
-            </label>
+            </div>
           )}
 
           <button

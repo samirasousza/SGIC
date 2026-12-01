@@ -84,7 +84,7 @@ export function LoginForms({ onSubmit }: LoginFormsProps) {
               onClick={() => setShowPassword((prev) => !prev)}
               aria-label={showPassword ? "Ocultar senha" : "Mostrar senha"}
               aria-pressed={showPassword}
-              className="absolute inset-y-0 right-0 flex items-center justify-center px-3 text-muted transition-colors hover:text-ink"
+              className="cursor-pointer absolute inset-y-0 right-0 flex items-center justify-center px-3 text-muted transition-colors hover:text-ink"
             >
               <Icon name={showPassword ? "eye-off" : "eye"} size={16} />
             </button>
