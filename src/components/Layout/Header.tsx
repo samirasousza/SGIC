@@ -84,7 +84,7 @@ export function Header({ setMobileOpen }: HeaderProps) {
               id="cycle-select"
               value={cycle}
               onChange={(event) => setCycle(event.target.value)}
-              className="h-9 w-32 rounded-lg border border-slate-200 bg-white px-3 text-xs text-slate-700 outline-none transition hover:border-slate-300 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100"
+              className="cursor-pointer h-9 w-32 rounded-lg border border-slate-200 bg-white px-3 text-xs text-slate-700 outline-none transition hover:border-slate-300 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100"
             >
               {cycles.map((item) => (
                 <option key={item} value={item}>
